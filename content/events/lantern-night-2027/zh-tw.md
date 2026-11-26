@@ -15,6 +15,7 @@ kicker: 2027 元宵夜市
 dateLabel: 2027 年 2 月
 heroAlt: Lantern Night 夜光未央 2027 元宵夜市主視覺
 ctaPrimary: 報名攤商／洽詢合作
+ctaPrimaryHref: #vendors
 ctaSecondary: 查看攤位方案
 ctaSecondaryHref: #vendors
 ---
@@ -207,15 +208,18 @@ VIP Night 為邀請制（Invitation only），不對外售票。
 
 ---
 
-## 攤商招募｜三種攤位，為不同品牌找到位置 {#vendors}
+## 攤商招募｜三種攤位，兩種費用 {#vendors}
 
-我們歡迎台灣餐飲品牌到鳳凰城試點，也邀請台灣文創設計品牌、特色攤商與遊戲商家共同參與。透過三天的節慶市集，與 Phoenix 在地消費者面對面交流，分享品牌故事，探索市場機會。
+我們歡迎台灣餐飲品牌到鳳凰城試點，也邀請台灣文創設計品牌、特色攤商與遊戲商家共同參與。同時也歡迎已在美國營運的在地商家一起設攤——三天的節慶市集，是台灣品牌與在地商家彼此認識的場合。
 
 :::tier
 Eyebrow: FOOD
 Name: 美食攤位
+PriceLabel: 台灣攤商
 Price: USD 1,200
-Unit: ／攤・三天合計
+Unit: ／攤・三天
+Price2Label: 美國本地攤商
+Price2: USD 1,100
 Count: 規劃 36 攤
 - 適合 | 台灣小吃、飲品、甜點與多元餐飲
 - 價值 | 傍晚至夜間的用餐人潮，現場試吃、即時回饋
@@ -224,8 +228,11 @@ Count: 規劃 36 攤
 :::tier
 Eyebrow: GAMES
 Name: 遊戲攤位
+PriceLabel: 台灣攤商
 Price: USD 900
-Unit: ／攤・三天合計
+Unit: ／攤・三天
+Price2Label: 美國本地攤商
+Price2: USD 800
 Count: 規劃 4 個
 - 適合 | 夜市遊戲、互動體驗、親子活動
 - 價值 | 吸引家庭停留，創造話題與歡笑
@@ -234,19 +241,57 @@ Count: 規劃 4 個
 :::tier
 Eyebrow: CRAFTS
 Name: 文創攤位
+PriceLabel: 台灣攤商
 Price: USD 700
-Unit: ／攤・三天合計
+Unit: ／攤・三天
+Price2Label: 美國本地攤商
+Price2: USD 600
 Count: 規劃 6 攤
 - 適合 | 台灣文創、設計與生活風格品牌
 - 價值 | 展售之外，向在地來客說出品牌故事
 :::
 
+### 為什麼有兩種費用 {#two-rates}
+
+價差反映的是實際成本，不是待遇差別。台灣攤商的費用包含現場金流代收、在地人力協助與稅務處理；本地攤商自己已經有這些，所以每攤便宜 100 美元。
+
+:::callout
+Label: 資格認定
+Title: 哪些人適用本地攤商費用
+- **已在美國營運**　不論品牌來自哪裡，只要事業體在美國運作即可
+- **自行處理金流**　現場收款由你自己的刷卡機或 POS 負責
+- **自備現場人力**　顧攤人力由你自己安排
+- **自負稅務責任**　銷售稅申報與繳納由你負責
+Note: 台灣品牌若已在美國設有公司並能自理以上四項，同樣適用本地費用。不確定的話，來信我們一起看。
+:::
+
 ### 如何參與
 
 :::steps
-- 洽詢參展 | ENQUIRE | 填寫報名表單，說明品牌與品項
-- 確認品項與需求 | CONFIRM | 討論設備、場務與現場需求
-- 確認攤位與簽約 | SECURE | 確認攤位位置並完成簽約
+- 選擇身分 | CHOOSE | 確認你適用台灣或本地攤商費用
+- 填寫報名表 | APPLY | 說明品牌、品項與現場需求
+- 確認攤位與簽約 | SECURE | 討論設備與場務，確認攤位並簽約
+:::
+
+:::route
+Name: 台灣攤商
+Sub: 從台灣來設攤
+Button: 填寫台灣攤商報名表
+Href: https://docs.google.com/forms/d/e/1FAIpQLSdFFfbkTDTto2xfuLYI8eDFrDVeXX6E0tif48UhTW6vHef6LQ/viewform
+- 費用含現場金流代收、在地人力協助與稅務處理
+- 跨境運輸、差旅與翻譯另行評估，不含於攤位費
+- 美食 $1,200｜遊戲 $900｜文創 $700
+:::
+
+:::route
+Name: 美國本地攤商
+Sub: 已在美國營運
+Button: 填寫本地攤商報名表
+Href: https://docs.google.com/forms/d/e/1FAIpQLScj511DcAUCMB3GU_ZlF-jeI4vxmWx57QXxGwKRYICxLu-QeA/viewform
+Note: 表單為全英文。送出後我們會與你聯繫，確認品項、設備與攤位位置。
+- 自理金流、人力與稅務，每攤便宜 100 美元
+- 美食 $1,100｜遊戲 $800｜文創 $600
+- 需勾選四項資格確認
 :::
 
 :::callout
@@ -254,7 +299,8 @@ Label: 費用說明
 Title: 攤位費包含什麼，不包含什麼
 - 費用為每攤三天合計，以美元計價
 - 設備及場務需求於招募洽談時確認
-- 跨境運輸、差旅、翻譯及在地人力等另行評估，不含於攤位費
+- 台灣攤商的跨境運輸、差旅與翻譯等另行評估，不含於攤位費
+- 本地攤商的金流、人力與稅務由攤商自理，已反映在費用上
 Note: 攤位數量為規劃配置，實際以場勘與簽約結果為準。
 :::
 
@@ -331,9 +377,9 @@ Size: portrait
 Label: JOIN US｜歡迎加入
 Title: 讓台灣的好味道與好設計，在鳳凰城被看見。
 台灣餐飲品牌、台灣文創設計品牌、特色美食攤商、遊戲與互動體驗商家，都歡迎報名。亦歡迎企業贊助及公共單位洽談合作，一起點亮鳳凰城的元宵之夜。
-Button: 填寫報名／洽詢表單
-Href: https://docs.google.com/forms/d/e/1FAIpQLSdFFfbkTDTto2xfuLYI8eDFrDVeXX6E0tif48UhTW6vHef6LQ/viewform
-Note: 表單送出後，我們會與你聯繫確認品項與需求。若想先談談，也可以直接來信或來電。
+Button: 前往攤商報名
+Href: #vendors
+Note: 台灣攤商與美國本地攤商的報名表單不同，上方「攤商招募」段落有兩個入口。若想先談談，也可以直接來信或來電。
 :::
 
 :::facts

@@ -32,7 +32,7 @@
 
   /* Rhythm */
   --pad-x:clamp(24px,6vw,104px);
-  --sec-y:clamp(88px,12vw,196px);
+  --sec-y:clamp(64px,8.4vw,140px);
   --max:1560px;
 
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -600,8 +600,8 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
   --quote-w:900px;
   --gut:48px;           /* desktop side gutter */
 
-  --step:clamp(64px,7vw,96px);    /* between modules */
-  --step-lg:clamp(88px,10vw,140px);/* between major movements */
+  --step:clamp(44px,4.8vw,66px);    /* between modules */
+  --step-lg:clamp(58px,6.6vw,94px);/* between major movements */
 }
 
 .article-shell{
@@ -611,7 +611,7 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 @media(max-width:700px){:root{--gut:32px}}
 
 /* ── Opening ─────────────────────────────────────────────────── */
-.article-header{padding-top:clamp(124px,15vh,184px)}
+.article-header{padding-top:clamp(104px,12vh,146px)}
 .article-header-inner{max-width:var(--head-w);margin-inline:auto}
 
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:9px;
@@ -621,14 +621,14 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 .crumbs [aria-current]{color:var(--on-light)}
 
 .article-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:12px;
-  margin-top:clamp(28px,3vw,40px);
+  margin-top:clamp(20px,2.2vw,28px);
   font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
 .article-kicker .cat{color:var(--sunset-deep)}
 .article-kicker .sep{width:14px;height:1px;background:var(--stone);opacity:.9}
 .article-kicker .rt{color:var(--stone-deep);font-weight:400;letter-spacing:.14em}
 
 .article-title{
-  margin-top:clamp(20px,2.4vw,30px);
+  margin-top:clamp(16px,1.8vw,24px);
   font-size:clamp(44px,6vw,82px);
   line-height:.98;letter-spacing:-.035em;
   max-width:15ch;
@@ -640,21 +640,21 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 @media(min-width:760px){.article-title.is-long{font-size:clamp(46px,4.8vw,64px)}}
 
 .article-deck{
-  margin-top:clamp(24px,2.8vw,36px);max-width:46ch;
+  margin-top:clamp(18px,2vw,26px);max-width:46ch;
   font-size:clamp(18px,1.45vw,22px);line-height:1.6;font-weight:300;
   letter-spacing:-.008em;color:var(--on-light-mute);
 }
 
 .article-meta{
   display:flex;flex-wrap:wrap;gap:8px 30px;
-  margin-top:clamp(30px,3.4vw,44px);padding-block:15px;
+  margin-top:clamp(22px,2.4vw,32px);padding-block:13px;
   border-top:1px solid var(--rule-light);border-bottom:1px solid var(--rule-light);
   font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--stone-deep);
 }
 
 /* ── Hero ────────────────────────────────────────────────────── */
 .article-hero{
-  width:min(100%,var(--hero-w));margin:clamp(44px,5vw,72px) auto 0;
+  width:min(100%,var(--hero-w));margin:clamp(32px,3.6vw,52px) auto 0;
 }
 .article-hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
   border-radius:2px;box-shadow:0 30px 64px -46px rgba(2,56,61,.36)}
@@ -697,6 +697,8 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
    the wide track by name. Everything is a direct child of this
    element, so nothing depends on subgrid.                        */
 .article-layout{margin-top:var(--step-lg)}
+/* The event hero already pads its own base, so the body opens closer. */
+.event-page .article-layout{margin-top:clamp(32px,3.4vw,48px)}
 .article-body{
   max-width:var(--wide-w);margin-inline:auto;
   display:grid;
@@ -718,7 +720,7 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 }
 
 .article-body p{font-size:inherit;line-height:inherit}
-.article-body p + p{margin-top:1.4em}
+.article-body p + p{margin-top:1.15em}
 .article-body > :first-child{margin-top:0}
 
 .article-body h2,
@@ -726,17 +728,17 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
   font-variation-settings:"SOFT" 0,"WONK" 0}
 .article-body h2{
   counter-increment:sec;
-  margin-top:clamp(64px,7vw,90px);margin-bottom:26px;
+  margin-top:clamp(46px,4.8vw,66px);margin-bottom:20px;
   font-size:clamp(26px,2.5vw,38px);line-height:1.14;letter-spacing:-.028em;
 }
 .article-body h2::before{
   content:counter(sec,decimal-leading-zero);
-  display:block;margin-bottom:clamp(14px,1.6vw,20px);
+  display:block;margin-bottom:clamp(10px,1.2vw,15px);
   font-family:"Inter",sans-serif;font-size:11px;font-weight:500;
   letter-spacing:.24em;color:var(--sunset-deep);
 }
 .article-body h3{
-  margin-top:clamp(40px,4vw,56px);margin-bottom:14px;
+  margin-top:clamp(30px,3vw,42px);margin-bottom:12px;
   font-size:clamp(19px,1.5vw,24px);line-height:1.26;letter-spacing:-.02em;
 }
 .article-body ul,.article-body ol{margin-top:1.5em;padding-left:1.15em}
@@ -836,14 +838,14 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 /* ── Foot of the article ─────────────────────────────────────── */
 .article-end{
   max-width:var(--wide-w);margin:var(--step-lg) auto 0;
-  padding-top:clamp(26px,3vw,36px);border-top:1px solid var(--rule-light);
+  padding-top:clamp(20px,2.2vw,28px);border-top:1px solid var(--rule-light);
 }
 .backlink{display:inline-flex;align-items:center;gap:11px;font-size:14px;font-weight:500}
 .backlink .arw{transition:transform .5s var(--ease)}
 .backlink:hover .arw{transform:translateX(-5px)}
 
 /* ── Previous / next — restrained, no image cards ────────────── */
-.article-pager{margin-top:clamp(56px,6vw,84px)}
+.article-pager{margin-top:clamp(40px,4.4vw,60px)}
 .article-pager .row{
   display:grid;gap:clamp(22px,3vw,48px);
   max-width:var(--wide-w);margin-inline:auto;
@@ -861,8 +863,8 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 .pn.prev .dir .arw{margin-right:6px}
 
 /* ── Related reading — secondary by design ───────────────────── */
-.article-related{margin-top:clamp(72px,8vw,116px);
-  padding-block:clamp(44px,4.8vw,68px);border-top:1px solid var(--rule-light)}
+.article-related{margin-top:clamp(52px,5.6vw,80px);
+  padding-block:clamp(34px,3.6vw,50px);border-top:1px solid var(--rule-light)}
 .article-related .hd{
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
   gap:14px;max-width:var(--wide-w);margin-inline:auto;
@@ -894,7 +896,7 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 }
 
 /* ── Contained closing CTA ───────────────────────────────────── */
-.article-cta{margin-block:clamp(28px,3vw,44px) clamp(80px,9vw,130px)}
+.article-cta{margin-block:clamp(22px,2.4vw,34px) clamp(56px,6.2vw,92px)}
 .article-cta .panel{
   max-width:var(--wide-w);margin-inline:auto;
   background:var(--ink);color:var(--on-dark);border-radius:2px;
@@ -910,12 +912,12 @@ html[lang^="zh"] em,html[lang^="zh"] i:not([class]){font-style:normal}
 .article-cta .btn{margin-top:clamp(28px,3.2vw,42px)}
 
 /* ── Listings ────────────────────────────────────────────────── */
-.listing{padding-top:clamp(124px,15vh,184px);padding-bottom:clamp(14px,1.6vw,24px)}
+.listing{padding-top:clamp(104px,12vh,146px);padding-bottom:clamp(12px,1.4vw,20px)}
 .listing h1{margin-top:clamp(22px,2.4vw,32px);
   font-size:clamp(36px,4.6vw,68px);line-height:1.04;letter-spacing:-.032em;max-width:15ch}
 .listing .article-deck{margin-top:clamp(20px,2.2vw,28px)}
 .listing.empty{padding-bottom:clamp(60px,8vw,110px)}
-.listing-grid{margin-block:clamp(34px,4vw,54px) clamp(20px,2.4vw,32px)}
+.listing-grid{margin-block:clamp(26px,3vw,40px) clamp(16px,2vw,26px)}
 
 .cat-nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:clamp(30px,3.2vw,42px);
   padding-bottom:16px;border-bottom:1px solid var(--rule-light)}
@@ -1056,7 +1058,7 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
 .event-hero{
   position:relative;isolation:isolate;overflow:hidden;
   background:var(--ln-cream);
-  padding-block:clamp(132px,16vh,196px) clamp(64px,7vw,104px);
+  padding-block:clamp(110px,13vh,152px) clamp(48px,5vw,76px);
 }
 /* The lantern: one soft radial bloom, not an image, so it stays crisp at
    every width and costs nothing to load. */
@@ -1090,7 +1092,7 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
 .event-hero .crumbs a:hover,.event-hero .crumbs [aria-current]{color:var(--ln-ink)}
 
 .event-wordmark{
-  margin-top:clamp(26px,3vw,40px);
+  margin-top:clamp(20px,2.2vw,30px);
   color:var(--ln-ink);
   font-size:clamp(52px,8.6vw,138px);line-height:.84;letter-spacing:-.035em;
   text-transform:uppercase;
@@ -1099,7 +1101,7 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
    box ran out of room. Each word gets its own line, at any width. */
 .event-wordmark span{display:block}
 .event-name{
-  margin-top:clamp(20px,2.4vw,32px);padding-top:clamp(18px,2vw,26px);
+  margin-top:clamp(16px,1.8vw,24px);padding-top:clamp(14px,1.6vw,20px);
   border-top:1px solid var(--ln-rule);display:inline-block;
   color:var(--ln-ink);font-weight:700;
   font-size:clamp(26px,3.4vw,46px);line-height:1.2;letter-spacing:.24em;
@@ -1109,13 +1111,13 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
   font-size:clamp(17px,1.5vw,24px);letter-spacing:.02em;
 }
 .event-tagline{
-  margin-top:clamp(26px,3vw,40px);max-width:30ch;
+  margin-top:clamp(18px,2vw,28px);max-width:30ch;
   font-size:clamp(17px,1.5vw,22px);line-height:1.6;font-weight:300;
   color:rgba(122,18,32,.82);
 }
 
 .event-when{
-  margin-top:clamp(30px,3.4vw,46px);padding-top:clamp(20px,2.2vw,28px);
+  margin-top:clamp(22px,2.4vw,32px);padding-top:clamp(16px,1.8vw,22px);
   border-top:1px solid var(--ln-rule);max-width:30em;
 }
 .event-when .dates{
@@ -1127,14 +1129,14 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
   color:rgba(122,18,32,.72);
 }
 
-.event-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,3.2vw,42px)}
+.event-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,2.4vw,30px)}
 .btn-lantern{background:var(--ln-red);color:#FFF6EE}
 .btn-lantern:hover{background:var(--ln-red-deep)}
 .btn-lantern-ghost{border-color:rgba(122,18,32,.3);color:var(--ln-ink)}
 .btn-lantern-ghost:hover{border-color:var(--ln-ink);background:rgba(122,18,32,.05)}
 
 .event-keywords{
-  margin-top:clamp(30px,3.4vw,46px);
+  margin-top:clamp(22px,2.4vw,32px);
   font-size:11px;letter-spacing:.32em;text-transform:uppercase;
   color:rgba(122,18,32,.6);
 }
@@ -1166,19 +1168,19 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
    with 96px below followed by a heading with 90px above leaves a 186px hole.
    So a module that follows its own heading sits close to it, and a heading
    that follows a module keeps a break without inheriting both margins. */
-.event-body > :is(h2,h3) + :is(.event-facts,.event-rhythm,.event-steps,
-  .event-cards,.event-days,.event-tiers,.event-stats,.event-cta,
-  .article-image,.article-callout,.article-pullquote){
-  margin-top:clamp(26px,2.8vw,38px);
+.event-body > :is(h2,h3) + :is(.event-facts,.event-rhythm,.event-steps,.event-cards,.event-days,.event-tiers,.event-stats,.event-cta,.event-routes,.article-image,.article-callout,.article-pullquote,.article-advisory){
+  margin-top:clamp(20px,2.2vw,28px);
 }
-.event-body > :is(.event-facts,.event-rhythm,.event-steps,.event-cards,
-  .event-days,.event-tiers,.event-stats,.event-cta,
-  .article-image,.article-callout,.article-pullquote,.article-advisory) + :is(h2,h3){
-  margin-top:clamp(46px,4.8vw,66px);
+/* Two modules in a row would otherwise carry both of their own margins. */
+.event-body > :is(.event-facts,.event-rhythm,.event-steps,.event-cards,.event-days,.event-tiers,.event-stats,.event-cta,.event-routes,.article-image,.article-callout,.article-pullquote,.article-advisory) + :is(.event-facts,.event-rhythm,.event-steps,.event-cards,.event-days,.event-tiers,.event-stats,.event-cta,.event-routes,.article-image,.article-callout,.article-pullquote,.article-advisory){
+  margin-top:clamp(22px,2.4vw,32px);
+}
+.event-body > :is(.event-facts,.event-rhythm,.event-steps,.event-cards,.event-days,.event-tiers,.event-stats,.event-cta,.event-routes,.article-image,.article-callout,.article-pullquote,.article-advisory) + :is(h2,h3){
+  margin-top:clamp(34px,3.6vw,48px);
 }
 /* The seam between "come and visit" and "come and take part". */
-.event-body > hr{margin-block:clamp(52px,5.6vw,80px)}
-.event-body > hr + h2{margin-top:clamp(34px,3.6vw,48px)}
+.event-body > hr{margin-block:clamp(40px,4.2vw,58px)}
+.event-body > hr + h2{margin-top:clamp(26px,2.8vw,36px)}
 /* A short note stays in the reading column here: in the gutter it would open
    a row of its own and leave a hole beside the text. The wide-viewport rule
    in the article template also turns it right-aligned, so reset that too. */
@@ -1216,7 +1218,7 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
 .ev-fact a:hover{border-color:var(--ln-ink)}
 
 /* ── Daily rhythm ────────────────────────────────────────────── */
-.event-rhythm{margin-block:var(--step) clamp(34px,3.6vw,48px)}
+.event-rhythm{margin-block:var(--step) clamp(24px,2.6vw,34px)}
 .event-rhythm .lbl{
   font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
   color:var(--ln-red);font-weight:500;margin-bottom:18px;
@@ -1385,24 +1387,72 @@ body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
   margin-left:auto;padding:5px 12px;border:1px solid var(--ln-rule);border-radius:999px;
   font-size:10.5px;letter-spacing:.1em;color:var(--ln-ink);white-space:nowrap;
 }
-.ev-tier .price{
-  margin-top:clamp(18px,2vw,26px);display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;
+.ev-tier .prices{margin-top:clamp(16px,1.8vw,22px);display:grid;gap:14px}
+/* Two audiences, two fees, one card: the vendor sees which applies to them
+   without opening anything. */
+.ev-tier .prices.two{
+  grid-template-columns:1fr 1fr;gap:clamp(10px,1.1vw,16px);
+  align-items:start;
 }
-.ev-tier .price strong{
+.ev-tier .p{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ev-tier .prices.two .p + .p{
+  padding-left:clamp(10px,1.1vw,16px);border-left:1px solid var(--ln-rule-soft);
+}
+.ev-tier .p .who{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ln-red);font-weight:500;line-height:1.4;
+}
+.ev-tier .p strong{
   font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:400;
-  font-size:clamp(30px,3.2vw,44px);line-height:1;letter-spacing:-.03em;
+  font-size:clamp(28px,3vw,42px);line-height:1;letter-spacing:-.03em;
   color:var(--ln-ink);
+  /* A figure that breaks across two lines stops being a figure, and it throws
+     the three cards out of alignment with each other. Shrink, never wrap. */
+  white-space:nowrap;
 }
-/* A price given as a phrase rather than a figure: set in the UI faces, at a
+.ev-tier .prices.two .p strong{font-size:clamp(20px,1.7vw,26px)}
+/* A fee given as a phrase rather than a figure: set in the UI faces, at a
    size that reads as an answer and not as a headline. */
-.ev-tier .price strong.is-text{
+.ev-tier .p strong.is-text{
   font-family:"Inter",sans-serif;font-weight:500;
   font-size:clamp(22px,2.1vw,30px);letter-spacing:-.01em;
 }
-html[lang^="zh"] .ev-tier .price strong.is-text{
+html[lang^="zh"] .ev-tier .p strong.is-text{
   font-family:var(--cjk-sans);font-weight:700;letter-spacing:.04em;
 }
-.ev-tier .unit{font-size:12.5px;line-height:1.4;color:var(--on-light-mute)}
+.ev-tier .unit{font-size:12px;line-height:1.45;color:var(--on-light-mute)}
+
+/* ── Two ways to apply ───────────────────────────────────────── */
+.event-routes{
+  margin-block:var(--step);display:grid;gap:clamp(14px,1.6vw,20px);
+  grid-template-columns:minmax(0,1fr);
+}
+@media(min-width:760px){.event-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ev-route{
+  background:var(--ln-cream);border:1px solid var(--ln-rule-soft);
+  border-top:2px solid var(--ln-red);border-radius:3px;
+  padding:clamp(22px,2.4vw,32px) clamp(20px,2.2vw,28px);
+  display:flex;flex-direction:column;
+}
+.ev-route.is-pending{border-top-color:var(--stone)}
+.ev-route .rt-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.ev-route h3{font-size:clamp(18px,1.4vw,22px);line-height:1.3;letter-spacing:-.02em;color:var(--ln-ink)}
+.ev-route .badge{
+  padding:4px 10px;border:1px solid var(--ln-rule);border-radius:999px;
+  font-size:10px;letter-spacing:.1em;color:var(--on-light-mute);white-space:nowrap;
+}
+.ev-route .sub{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--ln-red);font-weight:500}
+.ev-route ul{list-style:none;margin:16px 0 0;padding:0}
+.ev-route li{
+  position:relative;padding-left:20px;margin-top:.7em;
+  font-size:14px;line-height:1.7;color:var(--on-light);
+}
+.ev-route li:first-child{margin-top:0}
+.ev-route li::before{
+  content:"";position:absolute;left:0;top:.66em;width:9px;height:1px;background:var(--ln-red);
+}
+.ev-route .btn{margin-top:clamp(18px,2vw,26px);align-self:flex-start}
+.ev-route .note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--on-light-mute)}
 .ev-tier .count{
   margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ln-red);font-weight:500;

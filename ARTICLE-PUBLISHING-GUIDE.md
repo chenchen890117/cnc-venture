@@ -502,6 +502,50 @@ Count: 規劃 36 攤
 > `Price` 寫數字（`USD 1,200`）會用襯線體大字；寫文字（`洽詢`）會自動改用黑體、小一點——因為 Fraunces 沒有中文字。不用自己判斷。
 > 想加一個小圓標，寫 `Badge: 聯合冠名，非獨家`。
 
+**同一張卡放兩種價格**（例如台灣攤商與本地攤商）：加 `Price2`，並用 `PriceLabel` / `Price2Label` 標出各自適用對象。
+
+```markdown
+:::tier
+Eyebrow: FOOD
+Name: 美食攤位
+PriceLabel: 台灣攤商
+Price: USD 1,200
+Unit: ／攤・三天
+Price2Label: 美國本地攤商
+Price2: USD 1,100
+Count: 規劃 36 攤
+- 適合 | 台灣小吃、飲品、甜點與多元餐飲
+:::
+```
+
+兩個價格會並排、中間有一條細線，字級自動縮小並且不會斷行。第二個價格要用不同單位的話，再加一行 `Unit2`。
+
+**`:::route`** — 兩種（或多種）報名入口。一樣是一個寫一個，連續寫就排成一排。
+
+```markdown
+:::route
+Name: 台灣攤商
+Sub: 從台灣來設攤
+Button: 填寫台灣攤商報名表
+Href: https://docs.google.com/forms/d/e/.../viewform
+- 費用含現場金流代收、在地人力協助與稅務處理
+- 美食 $1,200｜遊戲 $900｜文創 $700
+:::
+
+:::route
+Name: 美國本地攤商
+Sub: 已在美國營運
+Badge: 線上表單準備中
+Pending: yes
+Button: 來信洽詢本地攤位
+Href: mailto:jane@cncventure.org?subject=Lantern%20Night%202027
+Note: 線上報名表單即將開放。
+- 自理金流、人力與稅務，每攤便宜 100 美元
+:::
+```
+
+`Pending: yes` 會把按鈕改成外框樣式、頂線改成灰色，用來表示「還沒開放」。表單好了之後，把 `Href` 換成表單網址、刪掉 `Badge` 和 `Pending` 兩行就正式開放了。
+
 **`:::stats`** — 數字總覽（場域單元之類）。
 
 ```markdown

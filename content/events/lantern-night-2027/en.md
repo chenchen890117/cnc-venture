@@ -15,6 +15,7 @@ kicker: 2027 Lantern Festival
 dateLabel: February 2027
 heroAlt: Lantern Night 2027 Lantern Festival key visual
 ctaPrimary: Apply or Enquire
+ctaPrimaryHref: #vendors
 ctaSecondary: See vendor options
 ctaSecondaryHref: #vendors
 ---
@@ -207,15 +208,18 @@ VIP Night is invitation only. No tickets are sold.
 
 ---
 
-## Vendors — three kinds of stall {#vendors}
+## Vendors — three kinds of stall, two rates {#vendors}
 
-We welcome Taiwanese food and beverage brands testing Phoenix for the first time, along with Taiwanese craft and design brands, speciality food vendors and game operators. Three days of a festival market is a direct way to meet consumers in Phoenix, tell a brand story, and find out what the market thinks.
+We welcome Taiwanese food and beverage brands testing Phoenix for the first time, along with Taiwanese craft and design brands, speciality food vendors and game operators — and vendors already trading here in Arizona. Three days of a festival market is a direct way to meet consumers in Phoenix, tell a brand story, and find out what the market thinks.
 
 :::tier
 Eyebrow: FOOD
 Name: Food stall
+PriceLabel: Taiwan vendor
 Price: USD 1,200
 Unit: per stall · three days
+Price2Label: Local vendor
+Price2: USD 1,100
 Count: 36 planned
 - Suited to | Taiwanese street food, drinks, desserts and wider dining
 - Value | Evening dining traffic, on-site tasting and immediate feedback
@@ -224,8 +228,11 @@ Count: 36 planned
 :::tier
 Eyebrow: GAMES
 Name: Game stall
+PriceLabel: Taiwan vendor
 Price: USD 900
 Unit: per stall · three days
+Price2Label: Local vendor
+Price2: USD 800
 Count: 4 planned
 - Suited to | Night market games, interactive experiences, family activities
 - Value | Holds families on site and creates conversation
@@ -234,19 +241,57 @@ Count: 4 planned
 :::tier
 Eyebrow: CRAFTS
 Name: Craft stall
+PriceLabel: Taiwan vendor
 Price: USD 700
 Unit: per stall · three days
+Price2Label: Local vendor
+Price2: USD 600
 Count: 6 planned
 - Suited to | Taiwanese craft, design and lifestyle brands
 - Value | Beyond selling, a chance to tell the brand's story to local visitors
 :::
 
+### Why there are two rates {#two-rates}
+
+The difference is a difference in cost, not in welcome. A Taiwan vendor's fee includes on-site payment collection, local staffing and tax handling. A local vendor already has all three, so each stall is $100 less.
+
+:::callout
+Label: Who qualifies
+Title: The local rate applies when all four are true
+- **You operate in the United States**　Wherever the brand is from, the business runs here
+- **You process your own payments**　Your own card reader or POS takes the money
+- **You bring your own staff**　You staff the stall yourself
+- **You handle your own tax**　Sales tax reporting and payment are yours
+Note: A Taiwanese brand with a US entity that covers all four qualifies for the local rate too. If you are not sure, write to us and we will work it out together.
+:::
+
 ### How to take part
 
 :::steps
-- Enquire | 洽詢參展 | Submit the form with your brand and product line
-- Confirm | 確認品項與需求 | Work through equipment and on-site requirements
-- Secure | 確認攤位與簽約 | Confirm the stall position and sign
+- Choose | 選擇身分 | Work out which rate applies to you
+- Apply | 填寫報名表 | Tell us your brand, products and on-site requirements
+- Secure | 確認攤位與簽約 | Settle equipment and logistics, confirm the stall and sign
+:::
+
+:::route
+Name: Taiwan vendors
+Sub: Travelling from Taiwan
+Button: Open the Taiwan vendor form
+Href: https://docs.google.com/forms/d/e/1FAIpQLSdFFfbkTDTto2xfuLYI8eDFrDVeXX6E0tif48UhTW6vHef6LQ/viewform
+- Fee includes on-site payment collection, local staffing and tax handling
+- Freight, travel and translation are assessed separately
+- Food $1,200 · Games $900 · Crafts $700
+:::
+
+:::route
+Name: Local vendors
+Sub: Already operating in the US
+Button: Open the local vendor form
+Href: https://docs.google.com/forms/d/e/1FAIpQLScj511DcAUCMB3GU_ZlF-jeI4vxmWx57QXxGwKRYICxLu-QeA/viewform
+Note: We will be in touch after you submit, to confirm products, equipment and stall placement.
+- You handle payments, staffing and tax — $100 less per stall
+- Food $1,100 · Games $800 · Crafts $600
+- Asks you to confirm four eligibility points
 :::
 
 :::callout
@@ -254,7 +299,8 @@ Label: What the fee covers
 Title: Included, and not included
 - The fee is per stall for all three days, quoted in US dollars
 - Equipment and on-site service requirements are confirmed during the application conversation
-- Cross-border freight, travel, translation and local staffing are assessed separately and are not included in the stall fee
+- For Taiwan vendors, cross-border freight, travel and translation are assessed separately
+- For local vendors, payments, staffing and tax are handled by the vendor, which is what the lower fee reflects
 Note: Stall counts are a planned layout; the final number follows the site survey and signed agreements.
 :::
 
@@ -331,9 +377,9 @@ Attendance figures are a planning target; the record from the event itself is wh
 Label: JOIN US
 Title: Taiwan's best flavours and best design, seen in Phoenix.
 Taiwanese food and beverage brands, craft and design brands, speciality food vendors and game operators are all welcome to apply. We also welcome corporate sponsors and public-sector partners who would like to light this Lantern Festival night with us.
-Button: Open the application form
-Href: https://docs.google.com/forms/d/e/1FAIpQLSdFFfbkTDTto2xfuLYI8eDFrDVeXX6E0tif48UhTW6vHef6LQ/viewform
-Note: Once the form is in, we will be in touch to confirm your products and requirements. If you would rather talk first, email or call us directly.
+Button: Go to vendor applications
+Href: #vendors
+Note: Taiwan vendors and local vendors use different forms — both entry points are in the Vendors section above. If you would rather talk first, email or call us directly.
 :::
 
 :::facts

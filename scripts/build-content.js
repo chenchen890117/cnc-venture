@@ -157,8 +157,8 @@ function parseFrontMatter(src) {
 /* Modules that only an event page uses. `tier`, `day`, `card` and `stat` are
    written one after another and grouped into a set by groupRuns() below. */
 const EVENT_DIRECTIVES = new Set(['facts', 'steps', 'tier', 'day', 'card',
-                                  'stats', 'cta', 'rhythm']);
-const GROUPED = { tier: 'tiers', day: 'days', card: 'cards' };
+                                  'stats', 'cta', 'rhythm', 'route']);
+const GROUPED = { tier: 'tiers', day: 'days', card: 'cards', route: 'routes' };
 
 /** Collapse each run of adjacent tier/day/card blocks into one set. */
 function groupRuns(blocks) {
@@ -414,28 +414,58 @@ function renderBlocks(blocks, resolve) {
         break;
       }
       case 'tiers': {
+        // "USD 1,200" is a numeral and belongs in the display serif; "洽詢" /
+        // "On enquiry" is a phrase and does not. Fraunces has no CJK coverage,
+        // so a Chinese price set in it renders as a synthesised fallback —
+        // mark it and let the stylesheet set it properly.
+        const isPhrase = (v) => /[\u3000-\u9fff\uf900-\ufaff]/.test(v || '')
+          || /[A-Za-z]{3,}/.test((v || '').replace(/^USD?\s*/i, ''));
+        const priceCell = (label, value, unit, lead) => !value ? '' :
+          `<div class="p${lead ? ' lead' : ''}">` +
+          (label ? `<span class="who">${inlineMd(label)}</span>` : '') +
+          `<strong${isPhrase(value) ? ' class="is-text"' : ''}>${inlineMd(value)}</strong>` +
+          (unit ? `<span class="unit">${inlineMd(unit)}</span>` : '') + '</div>';
+
         const cards = b.items.map((t) => {
           const f = t.fields;
           const rows = t.rows.map(([k, v]) =>
             `<div class="r"><dt>${inlineMd(k || '')}</dt><dd>${inlineMd(v || '')}</dd></div>`).join('');
-          // "USD 1,200" is a numeral and belongs in the display serif;
-          // "洽詢" / "On enquiry" is a phrase and does not. Fraunces has no CJK
-          // coverage, so a Chinese price set in it renders as a synthesised
-          // fallback — mark it and let the stylesheet set it properly.
-          const priceIsText = /[\u3000-\u9fff\uf900-\ufaff]/.test(f.price || '')
-            || /[A-Za-z]{3,}/.test((f.price || '').replace(/^USD?\s*/i, ''));
+          const two = !!f.price2;
+          const prices =
+            priceCell(two ? f.pricelabel : '', f.price, f.unit, true) +
+            priceCell(f.price2label, f.price2, f.unit2 || f.unit, false);
           return `<div class="ev-tier">` +
             `<div class="top">` +
             (f.eyebrow ? `<span class="eyebrow">${inlineMd(f.eyebrow)}</span>` : '') +
             (f.name ? `<span class="name">${inlineMd(f.name)}</span>` : '') +
             (f.badge ? `<span class="badge">${inlineMd(f.badge)}</span>` : '') + '</div>' +
-            `<div class="price"><strong${priceIsText ? ' class="is-text"' : ''}>` +
-            `${inlineMd(f.price || '')}</strong>` +
-            (f.unit ? `<span class="unit">${inlineMd(f.unit)}</span>` : '') + '</div>' +
+            `<div class="prices${two ? ' two' : ''}">${prices}</div>` +
             (f.count ? `<div class="count">${inlineMd(f.count)}</div>` : '') +
             (rows ? `<dl>${rows}</dl>` : '') + '</div>';
         }).join('');
         out.push(`<div class="event-tiers">${cards}</div>`);
+        break;
+      }
+      case 'routes': {
+        // Two ways in. Each route states who it is for before it asks for a
+        // click, so nobody has to open a form to find out it was the wrong one.
+        const cols = b.items.map((rt) => {
+          const f = rt.fields;
+          const href = f.href || '#';
+          const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const bullets = rt.rows.map(([x]) => `<li>${inlineMd(x)}</li>`).join('');
+          return `<div class="ev-route${f.pending === 'yes' ? ' is-pending' : ''}">` +
+            `<div class="rt-top">` +
+            `<h3>${inlineMd(f.name || '')}</h3>` +
+            (f.badge ? `<span class="badge">${inlineMd(f.badge)}</span>` : '') + '</div>' +
+            (f.sub ? `<div class="sub">${inlineMd(f.sub)}</div>` : '') +
+            (bullets ? `<ul>${bullets}</ul>` : '') +
+            (f.button ? `<a class="btn ${f.pending === 'yes' ? 'btn-lantern-ghost' : 'btn-lantern'}" ` +
+              `href="${attr(href)}"${ext}>${inlineMd(f.button)}` +
+              ' <span class="arw" aria-hidden="true">\u2192</span></a>' : '') +
+            (f.note ? `<p class="note">${inlineMd(f.note)}</p>` : '') + '</div>';
+        }).join('');
+        out.push(`<div class="event-routes">${cols}</div>`);
         break;
       }
       case 'cta': {
@@ -889,6 +919,9 @@ function renderEvent(p, lang) {
   const pagePath = `events/${p.slug}/`;
   const alts = LANGS.filter((l) => p.langs[l]);
   const form = r.formUrl || e.form || '';
+  // With more than one way to apply, the opening button sends people to the
+  // choice rather than picking one for them.
+  const applyHref = r.ctaPrimaryHref || form;
 
   const crumbs =
     `<nav class="crumbs" aria-label="${attr(ui.breadcrumb)}">` +
@@ -897,7 +930,9 @@ function renderEvent(p, lang) {
     `<span aria-current="page">${esc(r.crumb || r.title)}</span></nav>`;
 
   const actions = [
-    form ? `<a class="btn btn-lantern" href="${attr(form)}" target="_blank" rel="noopener noreferrer">${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>` : '',
+    applyHref ? `<a class="btn btn-lantern" href="${attr(applyHref)}"${
+      /^https?:/i.test(applyHref) ? ' target="_blank" rel="noopener noreferrer"' : ''
+    }>${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>` : '',
     r.ctaSecondary ? `<a class="btn btn-lantern-ghost" href="${attr(r.ctaSecondaryHref || '#join')}">${esc(r.ctaSecondary)}</a>` : '',
   ].filter(Boolean).join('');
 
@@ -957,11 +992,13 @@ function renderEvent(p, lang) {
 
 </div>
 </main>
-${form ? `
+${applyHref ? `
 <div class="event-dock" role="complementary" aria-label="${attr(ui.eventRegister)}">
   <div class="inner">
     <div class="meta"><strong>${esc(r.wordmark || r.title)}</strong><span>${esc(r.dateLine || '')}</span></div>
-    <a class="btn btn-lantern" href="${attr(form)}" target="_blank" rel="noopener noreferrer">${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>
+    <a class="btn btn-lantern" href="${attr(applyHref)}"${
+      /^https?:/i.test(applyHref) ? ' target="_blank" rel="noopener noreferrer"' : ''
+    }>${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>
   </div>
 </div>
 ` : ''}${footer(lang)}`;
