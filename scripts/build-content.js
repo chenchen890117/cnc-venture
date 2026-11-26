@@ -154,6 +154,25 @@ function parseFrontMatter(src) {
   return { data, body: text.slice(m[0].length).trim() };
 }
 
+/* Modules that only an event page uses. `tier`, `day`, `card` and `stat` are
+   written one after another and grouped into a set by groupRuns() below. */
+const EVENT_DIRECTIVES = new Set(['facts', 'steps', 'tier', 'day', 'card',
+                                  'stats', 'cta', 'rhythm']);
+const GROUPED = { tier: 'tiers', day: 'days', card: 'cards' };
+
+/** Collapse each run of adjacent tier/day/card blocks into one set. */
+function groupRuns(blocks) {
+  const out = [];
+  for (const b of blocks) {
+    const set = GROUPED[b.t];
+    const last = out[out.length - 1];
+    if (set && last && last.t === set) { last.items.push(b); continue; }
+    if (set) { out.push({ t: set, items: [b] }); continue; }
+    out.push(b);
+  }
+  return out;
+}
+
 /** Body text -> an array of typed blocks. */
 function parseBlocks(body) {
   const lines = body.split('\n');
@@ -203,6 +222,14 @@ function parseBlocks(body) {
           caption: d.fields.caption || '',
           credit: d.fields.credit || '',
         });
+      } else if (EVENT_DIRECTIVES.has(d.name)) {
+        /* Event modules. Each one is a small record: a few `Key: value` lines
+           and `- a | b` rows. Writing several of the same kind in a row is how
+           an author builds a set — the renderer groups them. */
+        blocks.push({
+          t: d.name, head: d.head, fields: d.fields, text: d.text,
+          rows: d.items.map((r) => r.split('|').map((x) => x.trim())),
+        });
       } else {
         throw new Error(`unknown directive :::${d.name}`);
       }
@@ -210,7 +237,13 @@ function parseBlocks(body) {
     }
 
     const h = line.match(/^(#{2,4})\s+(.*)$/);
-    if (h) { blocks.push({ t: `h${h[1].length}`, text: h[2].trim() }); i++; continue; }
+    if (h) {
+      // `## Heading {#id}` gives a section an anchor to link to from the page.
+      const a = h[2].match(/^(.*?)\s*\{#([A-Za-z][\w-]*)\}\s*$/);
+      blocks.push({ t: `h${h[1].length}`,
+                    text: (a ? a[1] : h[2]).trim(), id: a ? a[2] : null });
+      i++; continue;
+    }
 
     if (/^>\s?/.test(line)) {
       const quote = [];
@@ -247,7 +280,7 @@ function parseBlocks(body) {
     }
     blocks.push({ t: 'p', text: para.join(' ') });
   }
-  return blocks;
+  return groupRuns(blocks);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -285,9 +318,9 @@ function renderBlocks(blocks, resolve) {
   const out = [];
   for (const b of blocks) {
     switch (b.t) {
-      case 'h2': out.push(`<h2>${inlineMd(b.text)}</h2>`); break;
-      case 'h3': out.push(`<h3>${inlineMd(b.text)}</h3>`); break;
-      case 'h4': out.push(`<h4>${inlineMd(b.text)}</h4>`); break;
+      case 'h2': out.push(`<h2${b.id ? ` id="${attr(b.id)}"` : ''}>${inlineMd(b.text)}</h2>`); break;
+      case 'h3': out.push(`<h3${b.id ? ` id="${attr(b.id)}"` : ''}>${inlineMd(b.text)}</h3>`); break;
+      case 'h4': out.push(`<h4${b.id ? ` id="${attr(b.id)}"` : ''}>${inlineMd(b.text)}</h4>`); break;
       case 'p':  out.push(`<p>${inlineMd(b.text)}</p>`); break;
       case 'hr': out.push('<hr>'); break;
       case 'ul': out.push(`<ul>${b.items.map((i) => `<li>${inlineMd(i)}</li>`).join('')}</ul>`); break;
@@ -311,6 +344,113 @@ function renderBlocks(blocks, resolve) {
       case 'advisory': out.push(`<aside class="article-advisory">${inlineMd(b.text)}</aside>`); break;
       case 'sidenote': out.push(`<aside class="article-aside">${inlineMd(b.text)}</aside>`); break;
       case 'image': out.push(figure(b, resolve)); break;
+
+      /* ── Event modules ───────────────────────────────────────────────── */
+      case 'facts': {
+        const rows = b.rows.map(([k, v, note]) =>
+          `<div class="ev-fact"><dt>${inlineMd(k || '')}</dt>` +
+          `<dd><span class="v">${inlineMd(v || '')}</span>` +
+          (note ? `<span class="n">${inlineMd(note)}</span>` : '') + '</dd></div>').join('');
+        out.push(`<dl class="event-facts">${rows}</dl>`);
+        break;
+      }
+      case 'rhythm': {
+        const steps = b.rows.map(([time, what]) =>
+          `<li><span class="t">${inlineMd(time || '')}</span>` +
+          `<span class="w">${inlineMd(what || '')}</span></li>`).join('');
+        const lbl = b.fields.label ? `<div class="lbl">${inlineMd(b.fields.label)}</div>` : '';
+        out.push(`<div class="event-rhythm">${lbl}<ol>${steps}</ol></div>`);
+        break;
+      }
+      case 'steps': {
+        const steps = b.rows.map(([zh, en, body], n) =>
+          `<li><span class="num">${String(n + 1).padStart(2, '0')}</span>` +
+          `<h3>${inlineMd(zh || '')}</h3>` +
+          (en ? `<div class="en">${inlineMd(en)}</div>` : '') +
+          (body ? `<p>${inlineMd(body)}</p>` : '') + '</li>').join('');
+        out.push(`<ol class="event-steps">${steps}</ol>`);
+        break;
+      }
+      case 'stats': {
+        const items = b.rows.map(([k, v]) =>
+          `<li><span class="k">${inlineMd(k || '')}</span>` +
+          `<span class="v">${inlineMd(v || '')}</span></li>`).join('');
+        const tot = b.fields.total
+          ? `<div class="total"><strong>${inlineMd(b.fields.total)}</strong>` +
+            (b.fields.totallabel ? `<span>${inlineMd(b.fields.totallabel)}</span>` : '') + '</div>'
+          : '';
+        out.push(`<div class="event-stats">${tot}<ul>${items}</ul>` +
+          (b.text ? `<p class="note">${inlineMd(b.text)}</p>` : '') + '</div>');
+        break;
+      }
+      case 'days': {
+        const cards = b.items.map((d) => {
+          const f = d.fields;
+          const bullets = d.rows.map(([x]) => `<li>${inlineMd(x)}</li>`).join('');
+          return `<div class="ev-day${f.feature === 'yes' ? ' is-feature' : ''}">` +
+            (f.weekday ? `<div class="wd">${inlineMd(f.weekday)}</div>` : '') +
+            `<div class="dayno">${inlineMd(f.date || '')}</div>` +
+            `<h3>${inlineMd(f.name || '')}</h3>` +
+            (f.en ? `<div class="en">${inlineMd(f.en)}</div>` : '') +
+            (bullets ? `<ul>${bullets}</ul>` : '') + '</div>';
+        }).join('');
+        out.push(`<div class="event-days">${cards}</div>`);
+        break;
+      }
+      case 'cards': {
+        const cards = b.items.map((c, n) => {
+          const f = c.fields;
+          const img = f.image
+            ? `<div class="frame"><img src="${attr(imgUrl(resolve(f.image)))}" ` +
+              `alt="${attr(f.alt || f.title || '')}" loading="lazy" decoding="async"></div>`
+            : '';
+          return `<div class="ev-card">${img}` +
+            `<div class="hd"><span class="num">${String(n + 1).padStart(2, '0')}</span>` +
+            (f.eyebrow ? `<span class="eyebrow">${inlineMd(f.eyebrow)}</span>` : '') + '</div>' +
+            `<h3>${inlineMd(f.title || '')}</h3>` +
+            (c.text ? `<p>${inlineMd(c.text)}</p>` : '') + '</div>';
+        }).join('');
+        out.push(`<div class="event-cards">${cards}</div>`);
+        break;
+      }
+      case 'tiers': {
+        const cards = b.items.map((t) => {
+          const f = t.fields;
+          const rows = t.rows.map(([k, v]) =>
+            `<div class="r"><dt>${inlineMd(k || '')}</dt><dd>${inlineMd(v || '')}</dd></div>`).join('');
+          // "USD 1,200" is a numeral and belongs in the display serif;
+          // "洽詢" / "On enquiry" is a phrase and does not. Fraunces has no CJK
+          // coverage, so a Chinese price set in it renders as a synthesised
+          // fallback — mark it and let the stylesheet set it properly.
+          const priceIsText = /[\u3000-\u9fff\uf900-\ufaff]/.test(f.price || '')
+            || /[A-Za-z]{3,}/.test((f.price || '').replace(/^USD?\s*/i, ''));
+          return `<div class="ev-tier">` +
+            `<div class="top">` +
+            (f.eyebrow ? `<span class="eyebrow">${inlineMd(f.eyebrow)}</span>` : '') +
+            (f.name ? `<span class="name">${inlineMd(f.name)}</span>` : '') +
+            (f.badge ? `<span class="badge">${inlineMd(f.badge)}</span>` : '') + '</div>' +
+            `<div class="price"><strong${priceIsText ? ' class="is-text"' : ''}>` +
+            `${inlineMd(f.price || '')}</strong>` +
+            (f.unit ? `<span class="unit">${inlineMd(f.unit)}</span>` : '') + '</div>' +
+            (f.count ? `<div class="count">${inlineMd(f.count)}</div>` : '') +
+            (rows ? `<dl>${rows}</dl>` : '') + '</div>';
+        }).join('');
+        out.push(`<div class="event-tiers">${cards}</div>`);
+        break;
+      }
+      case 'cta': {
+        const f = b.fields;
+        const href = f.href || '#';
+        const ext = /^https?:/i.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        out.push(`<div class="event-cta">` +
+          (f.label ? `<div class="lbl">${inlineMd(f.label)}</div>` : '') +
+          (f.title ? `<h3>${inlineMd(f.title)}</h3>` : '') +
+          (b.text ? `<p>${inlineMd(b.text)}</p>` : '') +
+          (f.button ? `<a class="btn btn-solid" href="${attr(href)}"${ext}>${inlineMd(f.button)}` +
+            ' <span class="arw" aria-hidden="true">\u2192</span></a>' : '') +
+          (f.note ? `<p class="note">${inlineMd(f.note)}</p>` : '') + '</div>');
+        break;
+      }
       default: throw new Error(`unrenderable block ${b.t}`);
     }
   }
@@ -325,7 +465,9 @@ function loadPieces() {
   const pieces = [];
   for (const cat of walkDirs(CONTENT)) {
     if (cat.startsWith('_') || cat.startsWith('.')) continue;
-    if (!CAT_BY_SLUG[cat]) {
+    // `events` is a section of its own, not a Journal category: an event has
+    // its own template, its own URL space and no place in the category nav.
+    if (cat !== 'events' && !CAT_BY_SLUG[cat]) {
       console.warn(`  ! skipped /content/${cat}/ — not a category in _config.json`);
       continue;
     }
@@ -338,7 +480,8 @@ function loadPieces() {
       }
       const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'));
       meta.category = meta.category || cat;
-      meta.type = meta.type === 'project' ? 'project' : 'article';
+      meta.type = cat === 'events' ? 'event'
+        : meta.type === 'project' ? 'project' : 'article';
       if (meta.draft === true) { console.log(`  – draft, not published: ${slug}`); continue; }
 
       // Photographs that live with the piece are copied into the shared image
@@ -378,8 +521,8 @@ function loadPieces() {
         console.warn(`  ! ${cat}/${slug}/ has no usable translation — skipped`);
         continue;
       }
-      pieces.push({ slug, meta, langs, resolve,
-                    folder: meta.type === 'project' ? 'projects' : 'insights' });
+      const FOLDER = { event: 'events', project: 'projects', article: 'insights' };
+      pieces.push({ slug, meta, langs, resolve, folder: FOLDER[meta.type] });
     }
   }
   // Newest first inside a listing; `order` in meta.json breaks ties explicitly.
@@ -533,12 +676,15 @@ function card(p, lang) {
   const s = LANG_META[lang].slug;
   const r = p.langs[lang];
   const cat = CAT_BY_SLUG[p.meta.category];
-  const m = p.meta.type === 'project' ? (r.statusShort || '') : (r.readingTime || '');
+  const kicker = p.meta.type === 'event' ? (r.kicker || UI[lang].events) : (cat ? cat[lang] : '');
+  const m = p.meta.type === 'project' ? (r.statusShort || '')
+    : p.meta.type === 'event' ? (r.dateShort || r.dateLabel || '')
+    : (r.readingTime || '');
   const sep = m ? '<span class="sep" aria-hidden="true"></span>' : '';
   return `
       <a class="rel reveal" href="/${s}/${p.folder}/${p.slug}/">
         <div class="frame"><img src="${attr(imgUrl(p.meta.hero))}" alt="${attr(r.heroAlt)}" loading="lazy" decoding="async"></div>
-        <div class="kicker"><span class="cat">${esc(cat ? cat[lang] : '')}</span>${sep}<span class="m">${esc(m)}</span></div>
+        <div class="kicker"><span class="cat">${esc(kicker)}</span>${sep}<span class="m">${esc(m)}</span></div>
         <h3 class="serif">${esc(r.title)}</h3>
         <p>${esc(r.cardBlurb || '')}</p>
       </a>`;
@@ -726,6 +872,106 @@ ${footer(lang)}`;
   return bytes;
 }
 
+/* ─────────────────────────────────────────────────────────────────────────
+   Event template
+
+   An event answers different questions from an article: when, where, what is
+   on each night, and how to take part. So it opens with a poster rather than a
+   headline, and it ends with a form rather than more reading. Below the
+   opening it shares the Journal's reading column, because it is still the same
+   publication speaking.
+   ───────────────────────────────────────────────────────────────────────── */
+function renderEvent(p, lang) {
+  const ui = UI[lang];
+  const s = LANG_META[lang].slug;
+  const r = p.langs[lang];
+  const e = p.meta.event || {};
+  const pagePath = `events/${p.slug}/`;
+  const alts = LANGS.filter((l) => p.langs[l]);
+  const form = r.formUrl || e.form || '';
+
+  const crumbs =
+    `<nav class="crumbs" aria-label="${attr(ui.breadcrumb)}">` +
+    `<a href="/${s}/">${esc(ui.home)}</a><span class="sep" aria-hidden="true">/</span>` +
+    `<a href="/${s}/events/">${esc(ui.events)}</a><span class="sep" aria-hidden="true">/</span>` +
+    `<span aria-current="page">${esc(r.crumb || r.title)}</span></nav>`;
+
+  const actions = [
+    form ? `<a class="btn btn-lantern" href="${attr(form)}" target="_blank" rel="noopener noreferrer">${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>` : '',
+    r.ctaSecondary ? `<a class="btn btn-lantern-ghost" href="${attr(r.ctaSecondaryHref || '#join')}">${esc(r.ctaSecondary)}</a>` : '',
+  ].filter(Boolean).join('');
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: r.title,
+    description: r.description || '',
+    inLanguage: LANG_META[lang].code,
+    image: `${DOMAIN}${imgUrl(p.meta.hero)}`,
+    startDate: e.startDate,
+    endDate: e.endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: e.venueName || '',
+      address: { '@type': 'PostalAddress', addressLocality: e.city || '',
+                 addressRegion: e.region || '', addressCountry: e.country || 'US' },
+    },
+    organizer: { '@type': 'Organization', name: 'CnC Venture', url: `${DOMAIN}/${s}/` },
+  };
+  if (form) ld.offers = { '@type': 'Offer', url: form, availability: 'https://schema.org/InStock' };
+
+  const doc = head({
+    lang, path: pagePath, alts, title: r.title, desc: r.description || r.standfirst || '',
+    hero: p.meta.hero, heroAlt: r.heroAlt, ogType: 'article', ld,
+  }) + nav(lang, pagePath, alts) + `
+<main id="main">
+<div class="event-page" data-event="${attr(p.slug)}">
+
+  <header class="event-hero">
+    <div class="event-glow" aria-hidden="true"></div>
+    <div class="event-hero-inner">
+      ${crumbs}
+      <h1 class="event-wordmark serif">${(r.wordmark || r.title).split(/\s+/)
+        .map((w) => `<span>${esc(w)}</span>`).join(' ')}</h1>
+      ${r.nameLine ? `<div class="event-name serif">${esc(r.nameLine)}</div>` : ''}
+      ${r.festivalLine ? `<div class="event-festival serif">${esc(r.festivalLine)}</div>` : ''}
+      ${r.standfirst ? `<p class="event-tagline">${inlineMd(r.standfirst)}</p>` : ''}
+      <div class="event-when">
+        <div class="dates serif">${esc(r.dateLine || '')}</div>
+        ${r.placeLine ? `<div class="place">${esc(r.placeLine)}</div>` : ''}
+      </div>
+      ${actions ? `<div class="event-actions">${actions}</div>` : ''}
+      ${r.keywords ? `<div class="event-keywords">${esc(r.keywords)}</div>` : ''}
+    </div>
+  </header>
+
+  <div class="article-shell on-light">
+    <div class="article-layout">
+      <div class="article-body event-body">
+        ${renderBlocks(r.blocks, p.resolve)}
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+${form ? `
+<div class="event-dock" role="complementary" aria-label="${attr(ui.eventRegister)}">
+  <div class="inner">
+    <div class="meta"><strong>${esc(r.wordmark || r.title)}</strong><span>${esc(r.dateLine || '')}</span></div>
+    <a class="btn btn-lantern" href="${attr(form)}" target="_blank" rel="noopener noreferrer">${esc(r.ctaPrimary || ui.eventRegister)} <span class="arw" aria-hidden="true">→</span></a>
+  </div>
+</div>
+` : ''}${footer(lang)}`;
+
+  const bytes = write(path.join(ROOT, s, 'events', p.slug, 'index.html'), doc);
+  urls.push({ loc: `${DOMAIN}/${s}/${pagePath}`, lastmod: p.meta.updated || p.meta.published,
+              alts, path: pagePath });
+  return bytes;
+}
+
 function renderListing(o) {
   const { lang, pagePath, title, desc, stand, crumb, hero, heroAlt,
           pieces, current, showCatNav, empty, noindex } = o;
@@ -837,6 +1083,7 @@ function main() {
     const live = pieces.filter((p) => p.langs[lang]);
     const articles = live.filter((p) => p.meta.type === 'article');
     const projects = live.filter((p) => p.meta.type === 'project');
+    const events = live.filter((p) => p.meta.type === 'event');
     const s = LANG_META[lang].slug;
     const ui = UI[lang];
 
@@ -844,7 +1091,9 @@ function main() {
       // Previous / next runs across the whole section, not just one category:
       // otherwise the first piece filed under a new category is a dead end.
       const siblings = live.filter((x) => x.meta.type === p.meta.type);
-      bytes += renderPiece(p, lang, siblings, byslug);
+      bytes += p.meta.type === 'event'
+        ? renderEvent(p, lang)
+        : renderPiece(p, lang, siblings, byslug);
       pages++;
       console.log(`  /${s}/${p.folder}/${p.slug}/`);
     }
@@ -871,6 +1120,17 @@ function main() {
         heroAlt: inCat.length ? inCat[0].langs[lang].heroAlt : ui.journalHeroAlt,
         parent: [ui.journal, `/${s}/insights/`],
         noindex: inCat.length === 0,
+      });
+      pages++;
+    }
+
+    // The events section gets a root of its own, so /events/ is never a 404.
+    if (events.length) {
+      bytes += renderListing({
+        lang, pagePath: 'events/', pieces: events,
+        title: ui.events, crumb: ui.events,
+        desc: ui.eventsDesc, stand: ui.eventsStand,
+        hero: events[0].meta.hero, heroAlt: events[0].langs[lang].heroAlt,
       });
       pages++;
     }

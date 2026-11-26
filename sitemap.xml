@@ -14,6 +14,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/"/>
   </url>
   <url>
+    <loc>https://cncventure.org/en/events/lantern-night-2027/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/events/lantern-night-2027/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/events/lantern-night-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/events/lantern-night-2027/"/>
+  </url>
+  <url>
     <loc>https://cncventure.org/en/insights/arizona-gateway-for-taiwanese-companies/</loc>
     <lastmod>2026-08-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/insights/arizona-gateway-for-taiwanese-companies/"/>
@@ -81,10 +88,23 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/insights/market/"/>
   </url>
   <url>
+    <loc>https://cncventure.org/en/events/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/events/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/events/"/>
+  </url>
+  <url>
     <loc>https://cncventure.org/en/projects/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/projects/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/projects/"/>
+  </url>
+  <url>
+    <loc>https://cncventure.org/zh-tw/events/lantern-night-2027/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/events/lantern-night-2027/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/events/lantern-night-2027/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/events/lantern-night-2027/"/>
   </url>
   <url>
     <loc>https://cncventure.org/zh-tw/insights/arizona-gateway-for-taiwanese-companies/</loc>
@@ -152,6 +172,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/insights/market/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/insights/market/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/insights/market/"/>
+  </url>
+  <url>
+    <loc>https://cncventure.org/zh-tw/events/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cncventure.org/en/events/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://cncventure.org/zh-tw/events/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cncventure.org/en/events/"/>
   </url>
   <url>
     <loc>https://cncventure.org/zh-tw/projects/</loc>

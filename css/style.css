@@ -996,3 +996,512 @@ html[lang^="zh"] .project-overview dd{line-height:1.55;letter-spacing:0}
 html[lang^="zh"] .article-kicker,
 html[lang^="zh"] .article-meta,
 html[lang^="zh"] .project-overview dt{letter-spacing:.1em}
+
+/* ═══════════════════════════════════════════════════════════════
+   LANTERN NIGHT — THE EVENT TEMPLATE
+   An event answers when, where, what is on, and how to take part.
+   It opens with a poster instead of a headline and closes with a
+   form instead of more reading — but below the opening it shares
+   the Journal's reading column, because it is the same publication
+   speaking.
+
+   Lantern Night's vermilion is scoped to .event-page. The site
+   palette above is untouched: nothing here leaks onto the homepage.
+   ═══════════════════════════════════════════════════════════════ */
+/* Lantern Night's own tokens. New names, added alongside the brand palette —
+   the site's ink, warm neutrals and sunset above are untouched. */
+:root{
+  --ln-red:#D92A17;          /* the lantern, sampled from the key visual */
+  --ln-red-deep:#B61F10;
+  --ln-ink:#7A1220;          /* the wordmark maroon */
+  --ln-cream:#FCF1E3;
+  --ln-blush:#F8E4D7;
+  --ln-rule:rgba(122,18,32,.18);
+  --ln-rule-soft:rgba(122,18,32,.1);
+}
+
+/* ── Homepage announcement bar ───────────────────────────────────
+   Sits above the fixed navigation and scrolls away with the page.
+   js/main.js adds .stuck to the nav past 60px, at which point the nav
+   returns to the top — so the two are never on screen together. */
+.event-bar{
+  position:relative;z-index:61;
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(10px,1.6vw,20px);
+  height:52px;padding-inline:var(--pad-x);
+  background:var(--ln-red);color:#FFF4EC;
+  font-size:13px;letter-spacing:.04em;
+  transition:background .4s var(--ease);
+}
+.event-bar:hover{background:var(--ln-red-deep)}
+.event-bar:focus-visible{outline:2px solid #FFF4EC;outline-offset:-4px}
+.event-bar .ev-mark{font-size:15.5px;letter-spacing:.01em;white-space:nowrap}
+.event-bar .ev-sep{width:16px;height:1px;background:currentColor;opacity:.5;flex:none}
+.event-bar .ev-when{opacity:.88;white-space:nowrap}
+.event-bar .ev-go{
+  display:inline-flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap;
+  padding-left:clamp(10px,1.6vw,20px);border-left:1px solid rgba(255,244,236,.3);
+}
+.event-bar .arw{transition:transform .45s var(--ease)}
+.event-bar:hover .arw{transform:translateX(4px)}
+/* Stay one line at every width: the navigation is offset by exactly 52px. */
+@media(max-width:860px){.event-bar .ev-when,.event-bar .ev-sep{display:none}}
+@media(max-width:420px){.event-bar{font-size:12px;gap:12px}
+  .event-bar .ev-mark{font-size:14px}}
+
+.event-bar ~ .nav:not(.stuck){top:52px}
+body:has(.event-bar) .hero{min-height:min(calc(104vh - 52px),1040px)}
+
+/* ── The poster ──────────────────────────────────────────────── */
+.event-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--ln-cream);
+  padding-block:clamp(132px,16vh,196px) clamp(64px,7vw,104px);
+}
+/* The lantern: one soft radial bloom, not an image, so it stays crisp at
+   every width and costs nothing to load. */
+.event-glow{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42% 46% at 78% 40%, rgba(217,42,23,.92) 0%, rgba(217,42,23,.55) 38%,
+                    rgba(217,42,23,.16) 62%, rgba(217,42,23,0) 78%),
+    radial-gradient(60% 50% at 52% 72%, rgba(226,78,46,.26) 0%, rgba(226,78,46,0) 70%),
+    radial-gradient(30% 34% at 92% 86%, rgba(217,42,23,.3) 0%, rgba(217,42,23,0) 72%);
+}
+/* The cord the lantern hangs from. */
+.event-glow::after{
+  content:"";position:absolute;left:78%;top:0;width:2px;height:34%;
+  background:linear-gradient(180deg,rgba(217,42,23,.85) 0%,rgba(217,42,23,.5) 55%,rgba(217,42,23,0) 100%);
+}
+@media(max-width:860px){
+  .event-glow{background:
+    radial-gradient(64% 34% at 68% 26%, rgba(217,42,23,.82) 0%, rgba(217,42,23,.42) 40%,
+                    rgba(217,42,23,0) 74%),
+    radial-gradient(70% 36% at 40% 88%, rgba(226,78,46,.22) 0%, rgba(226,78,46,0) 72%)}
+  .event-glow::after{display:none}
+}
+
+.event-hero-inner{
+  width:min(100% - var(--gut), var(--shell));
+  margin-inline:auto;max-width:var(--shell);
+  position:relative;
+}
+.event-hero .crumbs{color:rgba(122,18,32,.6)}
+.event-hero .crumbs a:hover,.event-hero .crumbs [aria-current]{color:var(--ln-ink)}
+
+.event-wordmark{
+  margin-top:clamp(26px,3vw,40px);
+  color:var(--ln-ink);
+  font-size:clamp(52px,8.6vw,138px);line-height:.84;letter-spacing:-.035em;
+  text-transform:uppercase;
+}
+/* The lockup is two lines because the name is two words — never because the
+   box ran out of room. Each word gets its own line, at any width. */
+.event-wordmark span{display:block}
+.event-name{
+  margin-top:clamp(20px,2.4vw,32px);padding-top:clamp(18px,2vw,26px);
+  border-top:1px solid var(--ln-rule);display:inline-block;
+  color:var(--ln-ink);font-weight:700;
+  font-size:clamp(26px,3.4vw,46px);line-height:1.2;letter-spacing:.24em;
+}
+.event-festival{
+  margin-top:10px;color:var(--ln-ink);opacity:.86;
+  font-size:clamp(17px,1.5vw,24px);letter-spacing:.02em;
+}
+.event-tagline{
+  margin-top:clamp(26px,3vw,40px);max-width:30ch;
+  font-size:clamp(17px,1.5vw,22px);line-height:1.6;font-weight:300;
+  color:rgba(122,18,32,.82);
+}
+
+.event-when{
+  margin-top:clamp(30px,3.4vw,46px);padding-top:clamp(20px,2.2vw,28px);
+  border-top:1px solid var(--ln-rule);max-width:30em;
+}
+.event-when .dates{
+  color:var(--ln-ink);font-size:clamp(24px,2.9vw,42px);
+  line-height:1.12;letter-spacing:-.02em;text-wrap:balance;
+}
+.event-when .place{
+  margin-top:12px;font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.6;
+  color:rgba(122,18,32,.72);
+}
+
+.event-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,3.2vw,42px)}
+.btn-lantern{background:var(--ln-red);color:#FFF6EE}
+.btn-lantern:hover{background:var(--ln-red-deep)}
+.btn-lantern-ghost{border-color:rgba(122,18,32,.3);color:var(--ln-ink)}
+.btn-lantern-ghost:hover{border-color:var(--ln-ink);background:rgba(122,18,32,.05)}
+
+.event-keywords{
+  margin-top:clamp(30px,3.4vw,46px);
+  font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(122,18,32,.6);
+}
+
+/* ── The body shares the reading column, and the wide track ──── */
+.event-body > .event-facts,
+.event-body > .event-days,
+.event-body > .event-cards,
+.event-body > .event-tiers,
+.event-body > .event-stats,
+.event-body > .event-rhythm,
+.event-body > .event-cta{grid-column:wide}
+.event-body > hr{
+  grid-column:wide;margin-block:var(--step-lg);
+  border:0;border-top:1px solid var(--ln-rule);
+}
+.event-body h2{color:var(--ln-ink)}
+.event-body h2::before{color:var(--ln-red)}
+.event-body li::marker{color:var(--ln-red)}
+.event-body .article-pullquote{border-top-color:var(--ln-red)}
+.event-body .article-pullquote p{color:var(--ln-ink)}
+.event-body .article-callout .lbl,
+.event-body .article-advisory{border-left-color:var(--ln-red)}
+.event-body .article-callout .lbl{color:var(--ln-red)}
+.event-body .article-advisory{background:rgba(217,42,23,.055)}
+
+/* ── Spacing between modules ─────────────────────────────────────
+   .article-body is a grid, and grid items do not collapse margins: a module
+   with 96px below followed by a heading with 90px above leaves a 186px hole.
+   So a module that follows its own heading sits close to it, and a heading
+   that follows a module keeps a break without inheriting both margins. */
+.event-body > :is(h2,h3) + :is(.event-facts,.event-rhythm,.event-steps,
+  .event-cards,.event-days,.event-tiers,.event-stats,.event-cta,
+  .article-image,.article-callout,.article-pullquote){
+  margin-top:clamp(26px,2.8vw,38px);
+}
+.event-body > :is(.event-facts,.event-rhythm,.event-steps,.event-cards,
+  .event-days,.event-tiers,.event-stats,.event-cta,
+  .article-image,.article-callout,.article-pullquote,.article-advisory) + :is(h2,h3){
+  margin-top:clamp(46px,4.8vw,66px);
+}
+/* The seam between "come and visit" and "come and take part". */
+.event-body > hr{margin-block:clamp(52px,5.6vw,80px)}
+.event-body > hr + h2{margin-top:clamp(34px,3.6vw,48px)}
+/* A short note stays in the reading column here: in the gutter it would open
+   a row of its own and leave a hole beside the text. The wide-viewport rule
+   in the article template also turns it right-aligned, so reset that too. */
+.event-body > .article-aside{
+  grid-column:text;text-align:left;
+  margin-block:clamp(26px,3vw,38px);
+  padding:0 0 0 18px;border-left:1px solid var(--ln-rule);
+}
+
+/* ── At a glance ─────────────────────────────────────────────── */
+.event-facts{
+  margin-block:var(--step);border-top:1px solid var(--ln-ink);
+  display:grid;grid-template-columns:minmax(0,1fr);
+}
+@media(min-width:860px){.event-facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,4vw,64px)}}
+.ev-fact{
+  display:grid;grid-template-columns:minmax(96px,24%) minmax(0,1fr);
+  gap:clamp(14px,2vw,28px);align-items:baseline;
+  padding-block:clamp(16px,1.8vw,22px);border-bottom:1px solid var(--ln-rule-soft);
+}
+.ev-fact dt{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(122,18,32,.6);
+}
+.ev-fact dd{margin:0}
+.ev-fact .v{
+  display:block;font-size:clamp(16px,1.25vw,19px);line-height:1.38;
+  letter-spacing:-.012em;color:var(--on-light);font-weight:500;
+}
+.ev-fact .n{
+  display:block;margin-top:7px;font-size:13px;line-height:1.6;
+  color:var(--on-light-mute);font-weight:400;
+}
+.ev-fact a{border-bottom:1px solid var(--stone)}
+.ev-fact a:hover{border-color:var(--ln-ink)}
+
+/* ── Daily rhythm ────────────────────────────────────────────── */
+.event-rhythm{margin-block:var(--step) clamp(34px,3.6vw,48px)}
+.event-rhythm .lbl{
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ln-red);font-weight:500;margin-bottom:18px;
+}
+.event-rhythm ol{
+  list-style:none;margin:0;padding:0;display:grid;gap:0;
+  grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--ln-rule);
+}
+@media(min-width:720px){
+  .event-rhythm ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .event-rhythm li + li{border-left:1px solid var(--ln-rule-soft);padding-left:clamp(16px,1.8vw,26px)}
+}
+.event-rhythm li{display:flex;flex-direction:column;gap:6px;padding-block:18px}
+@media(max-width:719px){.event-rhythm li{flex-direction:row;align-items:baseline;gap:16px;border-bottom:1px solid var(--ln-rule-soft)}}
+.event-rhythm .t{
+  color:var(--ln-red);font-size:clamp(18px,1.6vw,23px);letter-spacing:-.01em;
+  font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+}
+.event-rhythm .w{font-size:13.5px;letter-spacing:.05em;color:var(--on-light-mute)}
+
+/* ── Numbered steps ──────────────────────────────────────────── */
+.event-steps{
+  list-style:none;margin:var(--step) 0;padding:0;
+  display:grid;gap:clamp(26px,3vw,40px);
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  border-top:1px solid var(--ln-rule);padding-top:clamp(26px,2.8vw,36px);
+}
+.event-steps .num{
+  display:block;font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:clamp(26px,2.4vw,34px);line-height:1;color:var(--ln-red);
+  letter-spacing:-.02em;
+}
+.event-steps h3{
+  margin-top:14px;font-size:clamp(17px,1.3vw,20px);line-height:1.3;
+  letter-spacing:-.018em;color:var(--on-light);
+}
+.event-steps .en{
+  margin-top:5px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(122,18,32,.55);
+}
+.event-steps p{margin-top:12px;font-size:14.5px;line-height:1.72;color:var(--on-light-mute)}
+
+/* ── Five experiences ────────────────────────────────────────── */
+.event-cards{
+  margin-block:var(--step);display:grid;gap:clamp(20px,2.2vw,30px);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media(min-width:720px){.event-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1040px){.event-cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ev-card .frame{overflow:hidden;border-radius:2px;background:var(--ln-blush)}
+.ev-card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.6s var(--ease)}
+.ev-card:hover img{transform:scale(1.04)}
+.ev-card .hd{display:flex;align-items:baseline;gap:9px;margin-top:14px}
+.ev-card .num{
+  font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:14px;color:var(--ln-red);
+}
+.ev-card .eyebrow{
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ln-ink);font-weight:500;
+}
+.ev-card h3{margin-top:9px;font-size:clamp(15.5px,1.15vw,18px);line-height:1.32;letter-spacing:-.016em}
+.ev-card p{margin-top:8px;font-size:13.5px;line-height:1.68;color:var(--on-light-mute)}
+
+/* ── Three nights ────────────────────────────────────────────── */
+.event-days{
+  margin-block:var(--step);display:grid;gap:clamp(18px,2vw,26px);
+  grid-template-columns:minmax(0,1fr);
+}
+@media(min-width:780px){.event-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ev-day{
+  background:var(--ln-cream);border:1px solid var(--ln-rule-soft);border-radius:2px;
+  padding:clamp(26px,2.8vw,38px) clamp(22px,2.4vw,32px);
+}
+.ev-day.is-feature{background:var(--ln-red);border-color:var(--ln-red);color:#FFF4EC}
+.ev-day .wd{
+  font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(122,18,32,.55);
+}
+.ev-day.is-feature .wd{color:rgba(255,244,236,.76)}
+.ev-day .dayno{
+  margin-top:10px;font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:clamp(52px,5.6vw,78px);line-height:.9;letter-spacing:-.04em;
+  color:var(--ln-ink);
+}
+.ev-day.is-feature .dayno{color:#FFF4EC}
+.ev-day h3{
+  margin-top:clamp(16px,1.8vw,24px);font-size:clamp(19px,1.5vw,24px);
+  line-height:1.26;letter-spacing:-.022em;color:var(--on-light);
+}
+.ev-day.is-feature h3{color:#FFF4EC}
+.ev-day .en{
+  margin-top:6px;font-size:13px;letter-spacing:.04em;
+  color:var(--on-light-mute);font-style:italic;
+}
+.ev-day.is-feature .en{color:rgba(255,244,236,.78);font-style:normal}
+.ev-day ul{
+  list-style:none;margin:clamp(18px,2vw,26px) 0 0;padding-top:clamp(16px,1.8vw,22px);
+  border-top:1px solid var(--ln-rule-soft);
+}
+.ev-day.is-feature ul{border-top-color:rgba(255,244,236,.3)}
+.ev-day li{
+  position:relative;padding-left:20px;margin-top:.9em;
+  font-size:14.5px;line-height:1.7;color:var(--on-light-mute);
+}
+.ev-day li:first-child{margin-top:0}
+.ev-day li::before{
+  content:"";position:absolute;left:0;top:.68em;width:9px;height:1px;
+  background:var(--ln-red);
+}
+.ev-day.is-feature li{color:rgba(255,244,236,.9)}
+.ev-day.is-feature li::before{background:rgba(255,244,236,.8)}
+
+/* ── Site plan counts ────────────────────────────────────────── */
+.event-stats{
+  margin-block:var(--step);display:grid;gap:clamp(26px,3.2vw,52px);
+  grid-template-columns:minmax(0,1fr);
+  border-top:1px solid var(--ln-ink);padding-top:clamp(24px,2.6vw,34px);
+}
+@media(min-width:760px){.event-stats{grid-template-columns:minmax(150px,22%) minmax(0,1fr)}}
+.event-stats .total strong{
+  display:block;font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:clamp(58px,6.4vw,92px);line-height:.88;letter-spacing:-.04em;
+  color:var(--ln-red);
+}
+.event-stats .total span{
+  display:block;margin-top:10px;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(122,18,32,.6);
+}
+.event-stats ul{list-style:none;margin:0;padding:0;display:grid;gap:0;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));column-gap:clamp(20px,2.4vw,36px)}
+.event-stats li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding-block:13px;border-bottom:1px solid var(--ln-rule-soft);
+}
+.event-stats .k{font-size:14.5px;color:var(--on-light)}
+.event-stats .v{
+  font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:19px;color:var(--ln-ink);letter-spacing:-.01em;
+}
+.event-stats .note{
+  grid-column:1/-1;margin-top:4px;font-size:13px;line-height:1.7;
+  color:var(--ln-red);
+}
+
+/* ── Vendor and sponsor tiers ────────────────────────────────── */
+.event-tiers{
+  margin-block:var(--step);display:grid;gap:clamp(18px,2vw,26px);
+  grid-template-columns:minmax(0,1fr);
+}
+@media(min-width:700px){.event-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.event-tiers{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+.ev-tier{
+  background:var(--ln-cream);border:1px solid var(--ln-rule-soft);border-radius:2px;
+  padding:clamp(26px,2.8vw,36px) clamp(22px,2.4vw,30px);
+  display:flex;flex-direction:column;
+}
+.ev-tier .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.ev-tier .eyebrow{
+  font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ln-red);font-weight:500;
+}
+.ev-tier .name{font-size:clamp(17px,1.3vw,20px);letter-spacing:-.016em;color:var(--on-light)}
+.ev-tier .badge{
+  margin-left:auto;padding:5px 12px;border:1px solid var(--ln-rule);border-radius:999px;
+  font-size:10.5px;letter-spacing:.1em;color:var(--ln-ink);white-space:nowrap;
+}
+.ev-tier .price{
+  margin-top:clamp(18px,2vw,26px);display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;
+}
+.ev-tier .price strong{
+  font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:400;
+  font-size:clamp(30px,3.2vw,44px);line-height:1;letter-spacing:-.03em;
+  color:var(--ln-ink);
+}
+/* A price given as a phrase rather than a figure: set in the UI faces, at a
+   size that reads as an answer and not as a headline. */
+.ev-tier .price strong.is-text{
+  font-family:"Inter",sans-serif;font-weight:500;
+  font-size:clamp(22px,2.1vw,30px);letter-spacing:-.01em;
+}
+html[lang^="zh"] .ev-tier .price strong.is-text{
+  font-family:var(--cjk-sans);font-weight:700;letter-spacing:.04em;
+}
+.ev-tier .unit{font-size:12.5px;line-height:1.4;color:var(--on-light-mute)}
+.ev-tier .count{
+  margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ln-red);font-weight:500;
+}
+.ev-tier dl{
+  margin:clamp(20px,2.2vw,28px) 0 0;padding-top:clamp(16px,1.8vw,22px);
+  border-top:1px solid var(--ln-rule-soft);
+}
+.ev-tier .r + .r{margin-top:1em}
+.ev-tier dt{
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(122,18,32,.6);
+}
+.ev-tier dd{margin:6px 0 0;font-size:14.5px;line-height:1.66;color:var(--on-light)}
+
+/* ── The ask ─────────────────────────────────────────────────── */
+.event-cta{
+  margin-block:var(--step) clamp(30px,3.4vw,46px);
+  background:var(--ln-ink);color:#FFF4EC;border-radius:2px;
+  padding:clamp(40px,4.6vw,72px) clamp(26px,3.4vw,64px);text-align:center;
+}
+.event-cta .lbl{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(255,244,236,.62);
+}
+.event-cta h3{
+  margin-top:clamp(18px,2vw,26px);margin-inline:auto;max-width:20ch;
+  color:#FFF4EC;font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+  font-size:clamp(23px,2.6vw,38px);line-height:1.18;letter-spacing:-.024em;
+}
+.event-cta p{
+  margin:clamp(16px,1.8vw,24px) auto 0;max-width:48ch;
+  font-size:clamp(15px,1.1vw,17px);line-height:1.76;font-weight:300;
+  color:rgba(255,244,236,.84);
+}
+.event-cta .btn{margin-top:clamp(26px,3vw,40px);background:var(--ln-red);color:#FFF6EE}
+.event-cta .btn:hover{background:#E8411F}
+.event-cta .note{
+  margin-top:clamp(22px,2.4vw,30px);font-size:13px;line-height:1.7;
+  color:rgba(255,244,236,.64);max-width:44ch;
+}
+
+/* ── Sticky apply bar, phones and small tablets only ─────────── */
+.event-dock{display:none}
+@media(max-width:900px){
+  .event-dock{
+    display:block;position:fixed;inset:auto 0 0 0;z-index:55;
+    background:rgba(122,18,32,.96);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 -1px 0 rgba(255,244,236,.16);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .event-dock .inner{
+    display:flex;align-items:center;gap:14px;justify-content:space-between;
+    max-width:720px;margin-inline:auto;
+  }
+  .event-dock .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .event-dock .meta strong{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FFF4EC;
+    font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .event-dock .meta span{font-size:11.5px;color:rgba(255,244,236,.68)}
+  .event-dock .btn{padding:12px 20px;font-size:13.5px;white-space:nowrap}
+  /* Keep the bar from covering the end of the page. */
+  .event-page + .event-dock ~ .foot{padding-bottom:92px}
+  body:has(.event-dock) .foot{padding-bottom:96px}
+}
+
+/* ═══ Lantern Night — Traditional Chinese ═══════════════════════ */
+html[lang^="zh"] .event-name,
+html[lang^="zh"] .event-festival,
+html[lang^="zh"] .ev-day h3,
+html[lang^="zh"] .ev-card h3,
+html[lang^="zh"] .ev-tier .name,
+html[lang^="zh"] .event-cta h3,
+html[lang^="zh"] .event-steps h3{
+  font-family:var(--cjk-sans);
+}
+html[lang^="zh"] .event-name{font-weight:900;letter-spacing:.3em;line-height:1.3}
+html[lang^="zh"] .event-festival{font-weight:500;letter-spacing:.14em}
+html[lang^="zh"] .event-tagline{font-weight:400;line-height:1.85;letter-spacing:.01em}
+html[lang^="zh"] .ev-day h3,
+html[lang^="zh"] .ev-card h3,
+html[lang^="zh"] .ev-tier .name{font-weight:800;line-height:1.45;letter-spacing:-.02em}
+html[lang^="zh"] .event-cta h3{
+  font-weight:800;line-height:1.42;letter-spacing:-.026em;
+  font-size:clamp(21px,2.3vw,33px);max-width:18em;
+}
+html[lang^="zh"] .event-steps h3{font-weight:700;line-height:1.45}
+html[lang^="zh"] .ev-day .en{font-style:normal;letter-spacing:.1em}
+html[lang^="zh"] .ev-fact .v{line-height:1.6}
+html[lang^="zh"] .ev-fact .n,
+html[lang^="zh"] .ev-day li,
+html[lang^="zh"] .ev-card p,
+html[lang^="zh"] .ev-tier dd,
+html[lang^="zh"] .event-steps p,
+html[lang^="zh"] .event-cta p{line-height:1.88;letter-spacing:.004em}
+html[lang^="zh"] .event-stats .k{line-height:1.6}
+/* The wordmark stays Latin in both languages — it is the event's name. */
+html[lang^="zh"] .event-wordmark{
+  font-family:"Fraunces","Iowan Old Style",Georgia,serif;font-weight:400;
+}

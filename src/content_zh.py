@@ -17,6 +17,13 @@ Conventions:
 
 # (source substring in the English DOM, replacement) — order matters.
 REPLACEMENTS = [
+    # ── Event bar ───────────────────────────────────────────────────────────
+    # The event's name stays Latin in both languages: it is the name of the
+    # event, not a phrase to translate. Keep the trailing "<" in any rule that
+    # ends against a tag — dropping it breaks the arrow span.
+    ('>February 19–21, 2027 · North Phoenix<', '>2027.02.19–21・North Phoenix<'),
+    ('>Vendor applications open <', '>攤商招募中 <'),
+
 
     # ── chrome ────────────────────────────────────────────────────────────
     ('>Skip to content<', '>跳至主要內容<'),

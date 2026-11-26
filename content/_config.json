@@ -87,6 +87,10 @@
           "/{s}/#industries"
         ],
         [
+          "Lantern Night",
+          "/{s}/events/lantern-night-2027/"
+        ],
+        [
           "Expansion Stories",
           "/{s}/#stories"
         ],
@@ -133,6 +137,10 @@
           "Journal",
           [
             [
+              "Events",
+              "/{s}/events/"
+            ],
+            [
               "Insights",
               "/{s}/#insights"
             ],
@@ -171,7 +179,11 @@
             ]
           ]
         ]
-      ]
+      ],
+      "events": "Events",
+      "eventRegister": "Apply or Enquire",
+      "eventsDesc": "Festivals and market events CnC Venture organises in Greater Phoenix, and how Taiwanese brands can take part.",
+      "eventsStand": "Festivals and market events we organise in Greater Phoenix — and how Taiwanese brands can take part."
     },
     "zh-tw": {
       "skip": "跳至主要內容",
@@ -231,6 +243,10 @@
           "/{s}/#industries"
         ],
         [
+          "Lantern Night",
+          "/{s}/events/lantern-night-2027/"
+        ],
+        [
           "專案",
           "/{s}/#stories"
         ],
@@ -277,6 +293,10 @@
           "拓展誌",
           [
             [
+              "活動",
+              "/{s}/events/"
+            ],
+            [
               "觀點",
               "/{s}/#insights"
             ],
@@ -315,7 +335,11 @@
             ]
           ]
         ]
-      ]
+      ],
+      "events": "活動",
+      "eventRegister": "報名／洽詢合作",
+      "eventsDesc": "CnC Venture 在大鳳凰城舉辦的節慶與市集活動，以及台灣品牌參與的方式。",
+      "eventsStand": "我們在大鳳凰城舉辦的節慶與市集活動，以及台灣品牌參與的方式。"
     }
   }
 }

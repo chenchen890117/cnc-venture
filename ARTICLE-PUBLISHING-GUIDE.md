@@ -18,6 +18,7 @@ CnC Venture 網站的文章系統。
 ```
 content/
 ├── _config.json        ← 網站設定（分類名稱、選單、頁尾文字）
+├── events/             ← 活動頁（例如 Lantern Night，見第 10 節）
 ├── news/               ← 分類一：最新活動消息
 ├── stories/            ← 分類二：創業案例分享
 └── market/             ← 分類三：在地知識分享
@@ -332,6 +333,7 @@ Netlify 會自動偵測到、跑一次建置、把新頁面發布上線。大約
 - 英文文章頁 `https://cncventure.org/en/insights/<資料夾名>/`
 - 分類頁上有它 `https://cncventure.org/zh-tw/insights/news/`
 - 拓展誌首頁上有它 `https://cncventure.org/zh-tw/insights/`
+- 活動頁（若是活動）`https://cncventure.org/zh-tw/events/<資料夾名>/`
 
 順手看一下：封面照有出來、中文標題是粗黑體、上一篇／下一篇是對的、右上角語言切換會跳到對應的另一語言版本。
 
@@ -369,6 +371,175 @@ Netlify 的建置如果失敗，網站會**維持在上一個正常版本**，�
 ```
 
 然後建立對應的 `content/resources/` 資料夾。分類頁、選單、sitemap 都會自動長出來——不用改任何程式碼。
+
+---
+
+## 10. 活動頁（`content/events/`）
+
+活動頁和文章頁用的是**同一套發布流程**，只是版型不一樣：它用海報式的開場、五大體驗卡、三天節目卡、攤位方案卡，最後收在報名表單。
+
+```
+content/events/lantern-night-2027/
+├── meta.json
+├── zh-tw.md
+├── en.md
+└── images/
+```
+
+網址會是 `/zh-tw/events/lantern-night-2027/`，並自動出現在 `/zh-tw/events/`。
+
+### `meta.json`（活動版）
+
+```json
+{
+  "type": "event",
+  "hero": "ln-keyvisual.jpg",
+  "published": "2026-11-26",
+  "updated": "2026-11-26",
+  "order": 0,
+  "event": {
+    "startDate": "2027-02-19T15:00:00-07:00",
+    "endDate": "2027-02-21T22:00:00-07:00",
+    "venueName": "808 廣場 / 7th Street Plaza",
+    "city": "Phoenix",
+    "region": "AZ",
+    "country": "US",
+    "form": "https://docs.google.com/forms/d/e/.../viewform"
+  }
+}
+```
+
+`type` 要寫 `"event"`。`event` 區塊的時間用 ISO 格式加時區（亞利桑那整年都是 `-07:00`，不換日光節約時間），這些會變成 Google 搜尋結果裡的活動資訊。
+
+### 開場的欄位
+
+活動頁的基本資料多了幾個欄位，都是給海報式開場用的：
+
+| 欄位 | 說明 |
+|---|---|
+| `wordmark` | 最大的那組英文字，會自動一個字一行（`LANTERN NIGHT` → 兩行） |
+| `nameLine` | 中文名，例如 `夜光未央` |
+| `festivalLine` | 副標，例如 `2027 元宵夜市` |
+| `standfirst` | 標語，例如 `提一盞燈，點亮夜未央。` |
+| `dateLine` | 大字日期，例如 `2027 年 2 月 19–21 日` |
+| `dateShort` | 列表卡片上的短日期，例如 `2027.02.19–21` |
+| `placeLine` | 時間與地點那一行 |
+| `keywords` | 最下面那排關鍵字 |
+| `ctaPrimary` | 主按鈕文字，連到 `meta.json` 裡的表單 |
+| `ctaSecondary` / `ctaSecondaryHref` | 次按鈕，通常連到頁內錨點如 `#vendors` |
+
+### 活動頁專屬的區塊
+
+除了文章的所有語法（標題、段落、引言、`:::callout`、`:::advisory`、`:::note`、`:::image`）之外，活動頁多了六種。
+
+**`:::facts`** — 活動概要／聯絡資訊。每行三欄：標籤、值、補充說明（補充可以不寫）。
+
+```markdown
+:::facts
+- 日期 | 2027 年 2 月 19–21 日 | 週五至週日，共三天
+- 時間 | 每日 15:00–22:00 | North Phoenix 當地時間
+:::
+```
+
+**`:::rhythm`** — 時間軸。
+
+```markdown
+:::rhythm
+Label: 每日節奏
+- 15:00 | 下午體驗
+- 17:30 | 傍晚點燈
+:::
+```
+
+**`:::steps`** — 編號步驟。每行三欄：中文、英文小標、說明。
+
+```markdown
+:::steps
+- 領燈 | COLLECT | 於服務處領取燈籠
+- 提燈逛市集 | STROLL | 提著燈，走過美食與文創
+:::
+```
+
+**`:::card`** — 體驗卡。**一張寫一個 `:::card`，連續寫幾張就自動排成一排。**
+
+```markdown
+:::card
+Eyebrow: FOOD
+Title: 台灣味，在夜市相遇
+Image: ln-exp-food.jpg
+Alt: 夜市餐桌上的台灣小吃
+小吃、飲品與多元餐飲，從下午一路吃到夜晚。
+:::
+```
+
+**`:::day`** — 節目日卡。一樣是一天寫一個，連續寫就排成一排；想強調某一天就加 `Feature: yes`（那張會變成朱紅底）。
+
+```markdown
+:::day
+Weekday: SAT FEB
+Date: 20
+Name: 元宵團圓夜
+En: Lantern Festival Night
+Feature: yes
+- 元宵正日，三天最盛大的點燈時刻
+:::
+```
+
+**`:::tier`** — 方案卡（攤位、贊助）。一樣是一個方案寫一個。
+
+```markdown
+:::tier
+Eyebrow: FOOD
+Name: 美食攤位
+Price: USD 1,200
+Unit: ／攤・三天合計
+Count: 規劃 36 攤
+- 適合 | 台灣小吃、飲品、甜點與多元餐飲
+- 價值 | 傍晚至夜間的用餐人潮
+:::
+```
+
+> `Price` 寫數字（`USD 1,200`）會用襯線體大字；寫文字（`洽詢`）會自動改用黑體、小一點——因為 Fraunces 沒有中文字。不用自己判斷。
+> 想加一個小圓標，寫 `Badge: 聯合冠名，非獨家`。
+
+**`:::stats`** — 數字總覽（場域單元之類）。
+
+```markdown
+:::stats
+Total: 52
+Totallabel: 規劃配置單元
+- 美食 | 36
+- 文創 | 6
+概念配置，實際攤位依現場勘查確認。
+:::
+```
+
+**`:::cta`** — 報名區塊。
+
+```markdown
+:::cta
+Label: JOIN US｜歡迎加入
+Title: 讓台灣的好味道與好設計，在鳳凰城被看見。
+這裡寫一段說明。
+Button: 填寫報名／洽詢表單
+Href: https://docs.google.com/forms/d/e/.../viewform
+Note: 表單送出後，我們會與你聯繫。
+:::
+```
+
+### 頁內錨點
+
+標題後面加 `{#id}` 就能從按鈕或其他段落連過去：
+
+```markdown
+## 攤商招募｜三種攤位 {#vendors}
+```
+
+### 活動結束之後
+
+1. 把首頁橫幅拿掉：刪掉 `src/_body.html` 裡 `<!-- ══ EVENT BAR ══ -->` 那整塊 `<a class="event-bar">`，以及 `src/content_zh.py` 最前面兩條活動列的中文替換規則。
+2. 導覽列拿掉：`content/_config.json` 的 `ui.en.nav` 與 `ui.zh-tw.nav` 各刪掉 `Lantern Night` 那一項；`src/_body.html` 的桌機與手機選單也各刪一行。
+3. **資料夾不要刪。** 活動頁留著，舊連結才不會壞；明年的活動開一個新資料夾就好。
 
 ---
 
