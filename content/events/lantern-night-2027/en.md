@@ -203,24 +203,22 @@ Size: wide
 Installation, lighting tests and a photography walkthrough are scheduled for the day before the festival opens, followed by an invitation-only VIP Night for government representatives, guests, corporate partners, KOLs and creators — a warm-up for the three days that follow. The evening includes a lantern entry, the Lantern Moment installation, the night lighting and a food preview, with plenty of material to photograph.
 
 :::note
-VIP Night is invitation only. No tickets are sold.
+VIP Night is invitation only. No tickets are sold. Feb 18 is also the VIP Tasting & Promotion Day for local vendors, who set up that day to offer tastings and promote their brands to invited guests.
 :::
 
 ---
 
-## Vendors — three kinds of stall, two rates {#vendors}
+## Vendors — Taiwan vendors and local vendors {#vendors}
 
-We welcome Taiwanese food and beverage brands testing Phoenix for the first time, along with Taiwanese craft and design brands, speciality food vendors and game operators — and vendors already trading here in Arizona. Three days of a festival market is a direct way to meet consumers in Phoenix, tell a brand story, and find out what the market thinks.
+We welcome Taiwanese food and beverage brands testing Phoenix for the first time, along with Taiwanese craft and design brands, speciality food vendors and game operators — and vendors already trading here in Arizona. A festival market is a direct way to meet consumers in Phoenix, tell a brand story, and find out what the market thinks.
+
+### Taiwan vendors — three days (Feb 19–21)
 
 :::tier
 Eyebrow: FOOD
 Name: Food stall
-PriceLabel: Taiwan vendor
 Price: USD 1,200
 Unit: per stall · three days
-Price2Label: Local vendor
-Price2: USD 1,100
-Count: 36 planned
 - Suited to | Taiwanese street food, drinks, desserts and wider dining
 - Value | Evening dining traffic, on-site tasting and immediate feedback
 :::
@@ -228,12 +226,8 @@ Count: 36 planned
 :::tier
 Eyebrow: GAMES
 Name: Game stall
-PriceLabel: Taiwan vendor
 Price: USD 900
 Unit: per stall · three days
-Price2Label: Local vendor
-Price2: USD 800
-Count: 4 planned
 - Suited to | Night market games, interactive experiences, family activities
 - Value | Holds families on site and creates conversation
 :::
@@ -241,19 +235,57 @@ Count: 4 planned
 :::tier
 Eyebrow: CRAFTS
 Name: Craft stall
-PriceLabel: Taiwan vendor
 Price: USD 700
 Unit: per stall · three days
-Price2Label: Local vendor
-Price2: USD 600
-Count: 6 planned
 - Suited to | Taiwanese craft, design and lifestyle brands
 - Value | Beyond selling, a chance to tell the brand's story to local visitors
 :::
 
-### Why there are two rates {#two-rates}
+### Local vendors — four days (Feb 18 + Feb 19–21)
 
-The difference is a difference in cost, not in welcome. A Taiwan vendor's fee includes on-site payment collection, local staffing and tax handling. A local vendor already has all three, so each stall is $100 less.
+:::tier
+Eyebrow: FOOD
+Name: Food stall
+Price: USD 1,000
+Unit: per stall · four days
+- Suited to | Street food, hot food, desserts and wider dining
+:::
+
+:::tier
+Eyebrow: DRINKS
+Name: Beverage stall
+Price: USD 800
+Unit: per stall · four days
+- Suited to | Tea, coffee, juice and speciality drinks
+:::
+
+:::tier
+Eyebrow: FOOD TRUCK
+Name: Food truck
+Price: USD 800
+Unit: per truck · four days
+- Suited to | Food and drink vendors trading from their own truck
+:::
+
+:::tier
+Eyebrow: MERCH
+Name: Merchandise stall
+Price: USD 500
+Unit: per stall · four days
+- Suited to | Craft, design, lifestyle and retail goods
+:::
+
+:::tier
+Eyebrow: GAMES
+Name: Game stall
+Price: USD 500
+Unit: per stall · four days
+- Suited to | Night market games, interactive experiences, family activities
+:::
+
+### How the two rates work {#two-rates}
+
+A Taiwan vendor's fee includes on-site payment collection, local staffing and tax handling, and covers the three festival days, Feb 19–21. Local vendors handle their own payments, staffing and tax, and their fee covers four days: the Feb 18 VIP Tasting & Promotion Day plus the three festival days.
 
 :::callout
 Label: Who qualifies
@@ -289,15 +321,15 @@ Sub: Already operating in the US
 Button: Open the local vendor form
 Href: https://docs.google.com/forms/d/e/1FAIpQLScj511DcAUCMB3GU_ZlF-jeI4vxmWx57QXxGwKRYICxLu-QeA/viewform
 Note: We will be in touch after you submit, to confirm products, equipment and stall placement.
-- You handle payments, staffing and tax — $100 less per stall
-- Food $1,100 · Games $800 · Crafts $600
+- You handle payments, staffing and tax; the fee covers four days, including the Feb 18 VIP Tasting & Promotion Day
+- Food $1,000 · Beverage $800 · Food truck $800 · Merchandise $500 · Games $500
 - Asks you to confirm four eligibility points
 :::
 
 :::callout
 Label: What the fee covers
 Title: Included, and not included
-- The fee is per stall for all three days, quoted in US dollars
+- Taiwan vendor fees cover three days; local vendor fees cover four days, including Feb 18. All fees are per stall, in US dollars
 - Equipment and on-site service requirements are confirmed during the application conversation
 - For Taiwan vendors, cross-border freight, travel and translation are assessed separately
 - For local vendors, payments, staffing and tax are handled by the vendor, which is what the lower fee reflects
